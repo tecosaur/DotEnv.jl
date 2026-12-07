@@ -36,7 +36,7 @@ Returns a `Pair{String, String}` if parsing was successful, `nothing` otherwise.
 function tryparseline(line::AbstractString)
     sline = lstrip(line)
     all(isspace, sline) || startswith(sline, '#') && return # empty_line
-    startswith(sline, "export") || startswith(sline, "export\t") &&
+    (startswith(sline, "export ") || startswith(sline, "export\t")) &&
         return tryparseline(@view sline[ncodeunits("export")+1:end])
     keyend = keyend = findfirst(c -> isspace(c) || c in ('=', ':'), sline)
     isnothing(keyend) && return # no_assignment
