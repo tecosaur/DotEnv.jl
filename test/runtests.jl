@@ -47,6 +47,11 @@ cd(@__DIR__)
     #trim spaces without quotes
     @test tryparseline("TEST=  something  ") == EnvEntry("TEST", "something", true)
     @test tryparseline("TEST=    ") == EnvEntry("TEST", "", true)
+
+    #export prefix
+    @test tryparseline("export TEST=1") == EnvEntry("TEST", "1", true)
+    @test tryparseline("export\tTEST=1") == EnvEntry("TEST", "1", true)
+    @test tryparseline("exported=1") == EnvEntry("exported", "1", true)
 end
 
 @testset "Interpolation" begin
